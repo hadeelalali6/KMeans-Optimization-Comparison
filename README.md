@@ -96,4 +96,3 @@ This project provides a comparative study of five optimization algorithms applie
 
 By keeping the dataset, selected features, and number of clusters consistent, the project focuses on understanding the differences between optimization strategies and their impact on clustering performance.
 
-The comparison demonstrates that different optimization algorithms can produce similar clustering quality while differing in their update procedures, convergence behavior, and computational cost.
