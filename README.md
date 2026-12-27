@@ -123,11 +123,41 @@ The final results from the five notebooks are summarized below:
 
 The comparison results are also saved in `Results/optimization_comparison.csv`, with a visual comparison available in `Results/comparison_plot.png`.
 
-## 8. Conclusion
+## 8. Cluster Interpretation and Customer Segmentation
+
+After applying K-Means with K = 5, the customers were divided into five clusters based on their Annual Income and Spending Score.
+
+The final cluster centroids were converted back to the original feature scale to make the customer segments easier to interpret.
+
+The following table presents the cluster characteristics and their corresponding customer counts:
+
+| Cluster | Annual Income (k$) | Spending Score | Number of Customers | Customer Segment |
+|---|---:|---:|---:|---|
+| Cluster 0 | 55.19 | 49.65 | 81 | Medium Income, Medium Spending |
+| Cluster 1 | 86.55 | 82.14 | 39 | High Income, High Spending |
+| Cluster 2 | 25.74 | 79.37 | 22 | Low Income, High Spending |
+| Cluster 3 | 88.03 | 17.12 | 35 | High Income, Low Spending |
+| Cluster 4 | 26.39 | 20.80 | 23 | Low Income, Low Spending |
+
+### Cluster Descriptions
+
+- **Cluster 0 – Medium Income, Medium Spending:** Customers with moderate annual income and moderate spending behavior. This is the largest customer segment, containing 81 customers.
+- **Cluster 1 – High Income, High Spending:** Customers with high annual income and high spending scores. They represent a high-value customer segment.
+- **Cluster 2 – Low Income, High Spending:** Customers with relatively low annual income but high spending scores, indicating higher spending behavior compared with their income level.
+- **Cluster 3 – High Income, Low Spending:** Customers with high annual income but relatively low spending scores, indicating that higher income does not necessarily correspond to higher spending.
+- **Cluster 4 – Low Income, Low Spending:** Customers with relatively low annual income and low spending scores, representing a lower-spending customer segment.
+
+These interpretations are based on the final centroid positions in the original feature scale. The cluster numbers are algorithm-generated identifiers, not predefined customer categories or rankings.
+
+The five optimization algorithms produced the same cluster-size distribution, indicating that they assigned the same number of customers to each cluster.
+
+## 9. Conclusion
 
 The experiments show that the five optimization algorithms produced very similar clustering quality on the Mall Customer Segmentation dataset.
 
 All methods achieved a Silhouette Score of 0.5547 when rounded to four decimal places, and they produced the same final cluster-size distribution.
+
+The cluster analysis also identified five distinct customer segments based on annual income and spending behavior, ranging from medium-income and medium-spending customers to high-income and high-spending customers.
 
 Full-Batch Gradient Descent achieved the shortest execution time because it performed only one update per epoch. However, SGD required the largest number of updates and had the longest execution time.
 
